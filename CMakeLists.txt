@@ -5,6 +5,4 @@ zephyr_include_directories(${ZEPHYR_BASE}/../zmk/app/include)
 
 # hires-dial driver uses the old endpoint API name zmk_endpoints_selected();
 # cormoran main+dya renamed it to zmk_endpoint_get_selected().
-zephyr_library()
-zephyr_library_sources(compat.c)
-zephyr_compile_options(-include ${CMAKE_CURRENT_LIST_DIR}/compat.h)
+zephyr_compile_definitions(zmk_endpoints_selected=zmk_endpoint_get_selected)
