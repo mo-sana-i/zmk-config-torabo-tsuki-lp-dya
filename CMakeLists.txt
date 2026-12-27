@@ -7,3 +7,4 @@ zephyr_include_directories(${ZEPHYR_BASE}/../zmk/app/include)
 # cormoran main+dya renamed it to zmk_endpoint_get_selected().
 zephyr_library()
 zephyr_library_sources(compat.c)
+zephyr_compile_options(-include ${CMAKE_CURRENT_LIST_DIR}/compat.h)
