@@ -1,0 +1,24 @@
+name: Build ZMK firmware
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags-ignore:
+      - 'v*'
+    paths:
+      - '.github/workflows/build.yml'
+      - 'boards/**'
+      - 'config/**'
+      - 'snippets/**'
+      - 'build.yaml'
+  pull_request:
+    paths:
+      - '.github/workflows/build.yml'
+      - 'boards/**'
+      - 'config/**'
+      - 'snippets/**'
+      - 'build.yaml'
+
+jobs:
+  build:
+    uses: cormoran/zmk/.github/workflows/build-user-config.yml@main+dya
