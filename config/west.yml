@@ -1,0 +1,55 @@
+manifest:
+  defaults:
+    revision: main
+  remotes:
+    - name: cormoran
+      url-base: https://github.com/cormoran
+    - name: sekigon-gonnoc
+      url-base: https://github.com/sekigon-gonnoc
+  projects:
+    # ZMK 本体: cormoran フォーク main+dya (Zephyr 4.1)。LisM DYA 版と同じ土台。
+    - name: zmk
+      remote: cormoran
+      revision: main+dya
+      import: app/west.yml
+    # DYA Studio モジュール群 (すべて cormoran)
+    - name: zmk-module-ble-management
+      remote: cormoran
+      revision: main
+    - name: zmk-module-battery-history
+      remote: cormoran
+      revision: main
+    - name: zmk-module-settings-rpc
+      remote: cormoran
+      revision: main
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+      revision: main
+    - name: zmk-behavior-runtime-sensor-rotate
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
+    # torabo-tsuki LP ハードウェア系 (sekigon)
+    - name: zmk-component-bmp-boost
+      remote: sekigon-gonnoc
+      import: west.yml
+      revision: master
+    - name: zmk-driver-paw3222
+      remote: sekigon-gonnoc
+      revision: main
+    - name: zmk-driver-hires-dial
+      remote: sekigon-gonnoc
+      revision: master
+    - name: zmk-feature-status-led
+      remote: sekigon-gonnoc
+      revision: main
+    - name: zmk-feature-cdc-acm-bootloader-trigger
+      remote: sekigon-gonnoc
+      revision: main
+    - name: zmk-feature-non-lipo-battery-management
+      remote: sekigon-gonnoc
+      revision: main
+  self:
+    path: config

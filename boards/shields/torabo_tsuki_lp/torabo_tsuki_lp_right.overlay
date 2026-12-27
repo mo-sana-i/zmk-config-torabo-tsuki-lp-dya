@@ -1,0 +1,84 @@
+#define TORABO_TSUKI_LP_RIGHT 1
+#define TORABO_TSUKI_LP_MATRIX_COL_OFFSET 7
+
+#include "torabo_tsuki_lp.dtsi"
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <dt-bindings/zmk/keys.h>
+
+/* DYA: トラックボールは runtime input processor の中立スロットのみ。
+   mouse は既定スロット、mouse2/3/4 は予備 (active-layers=bit30 で無効)。
+   レイヤー割り当ては焼き込まず DYA Studio 側で設定する。 */
+&pointing_listener {
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                       <&mouse_runtime_input_processor>,
+                       <&mouse2>,
+                       <&mouse3>,
+                       <&mouse4>;
+};
+
+/ {
+    mouse2: mouse2 {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "mouse2";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        active-layers = <0x40000000>;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+
+    mouse3: mouse3 {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "mouse3";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        active-layers = <0x40000000>;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+
+    mouse4: mouse4 {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "mouse4";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        active-layers = <0x40000000>;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+};
+
+&size_s_transform {
+    col-offset = <7>;
+};
+
+&size_m_transform {
+    col-offset = <7>;
+};
+
+&size_l_transform {
+    col-offset = <7>;
+};
