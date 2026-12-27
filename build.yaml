@@ -5,11 +5,14 @@ include:
     shield: torabo_tsuki_lp_right
     snippet: "studio-rpc-usb-uart split-central input-trackball input-listener split-input-hires-dial"
     artifact-name: torabo_tsuki_lp_dya_right_central
+    cmake-args: -DCONFIG_ZMK_BOARD_COMPAT=y
   # 左 peripheral: 高分解能ダイヤル
   - board: bmp_boost
     shield: torabo_tsuki_lp_left
     snippet: "studio-rpc-usb-uart input-hires-dial"
     artifact-name: torabo_tsuki_lp_dya_left_peripheral
+    cmake-args: -DCONFIG_ZMK_BOARD_COMPAT=y
   - board: bmp_boost
     shield: settings_reset
     artifact-name: settings_reset
+    cmake-args: -DCONFIG_ZMK_BOARD_COMPAT=y
