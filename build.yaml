@@ -3,7 +3,7 @@ include:
   # 右 central: トラックボール + 左ダイヤルの split 入力受け
   - board: bmp_boost
     shield: torabo_tsuki_lp_right
-    snippet: "studio-rpc-usb-uart split-central  split-input-hires-dial"
+    snippet: "studio-rpc-usb-uart split-central input-trackball input-listener split-input-hires-dial"
     artifact-name: torabo_tsuki_lp_dya_right_central
   # 左 peripheral: 高分解能ダイヤル
   - board: bmp_boost
