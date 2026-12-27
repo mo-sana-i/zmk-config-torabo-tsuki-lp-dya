@@ -1,0 +1,27 @@
+name: Diag right build
+on:
+  push:
+    paths: ['.github/workflows/diag.yml']
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build right and surface log
+        shell: bash
+        run: |
+          set +e
+          base=/tmp/zmk-config
+          mkdir -p $base/config
+          cp -R config/* $base/config/
+          cd $base
+          west init -l $base/config > /tmp/log.txt 2>&1
+          west update --fetch-opt=--filter=tree:0 >> /tmp/log.txt 2>&1
+          west zephyr-export >> /tmp/log.txt 2>&1
+          west build -s zmk/app -d /tmp/build -b bmp_boost -S "studio-rpc-usb-uart split-central input-trackball input-listener split-input-hires-dial" -- -DZMK_CONFIG=$base/config -DSHIELD=torabo_tsuki_lp_right -DZMK_EXTRA_MODULES=$GITHUB_WORKSPACE >> /tmp/log.txt 2>&1
+          code=$?
+          echo "exit=$code"
+          grep -iE "error:|fatal|undefined|overflow|not found|no such" /tmp/log.txt | head -n 60 | while IFS= read -r l; do echo "::error::$l"; done
+          tail -n 100 /tmp/log.txt | while IFS= read -r l; do echo "::notice::$l"; done
+          exit $code
