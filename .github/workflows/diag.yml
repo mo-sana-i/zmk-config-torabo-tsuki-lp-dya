@@ -25,4 +25,4 @@ jobs:
           grep -iE "error:|fatal|undefined|overflow|not found|no such" /tmp/log.txt | head -n 60 | while IFS= read -r l; do echo "::error::$l"; done
           tail -n 100 /tmp/log.txt | while IFS= read -r l; do echo "::notice::$l"; done
           exit $code
-# rerun 2
+# rerun 3
