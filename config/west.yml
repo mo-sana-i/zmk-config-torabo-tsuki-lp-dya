@@ -34,9 +34,11 @@ manifest:
     - name: zmk-feature-runtime-combo
       remote: cormoran
       revision: main
+      import: true
     - name: zmk-feature-runtime-macro
       remote: cormoran
       revision: main
+      import: true
     # torabo-tsuki LP ハードウェア系 (sekigon)
     - name: zmk-component-bmp-boost
       remote: sekigon-gonnoc
